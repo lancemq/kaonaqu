@@ -87,6 +87,10 @@ export default async function UniversityDetailPage({ params }) {
 
   const scoreGroups = groupScoreLines(u.scoreLines);
   const outcomeRows = formatOutcomeRows(u.outcomeStats);
+  // 校史沿革：按年份升序，过滤无效节点；仅重点高校有数据时呈现
+  const historyRows = (Array.isArray(u.history) ? u.history : [])
+    .filter((h) => h && Number.isFinite(Number(h.year)) && h.event && typeof h.event === 'string')
+    .sort((a, b) => Number(a.year) - Number(b.year));
 
   // 相关推荐：同省 + 高 tag 权重，排除自身
   const all = await loadUniversitiesList();
@@ -109,7 +113,14 @@ export default async function UniversityDetailPage({ params }) {
       addressLocality: u.city || undefined,
       streetAddress: u.address || undefined
     },
-    ...(u.foundingYear ? { foundingDate: String(u.foundingYear) } : {})
+    ...(u.foundingYear ? { foundingDate: String(u.foundingYear) } : {}),
+    ...(historyRows.length ? {
+      subjectOf: {
+        '@type': 'CreativeWork',
+        name: `${u.name}校史沿革`,
+        about: historyRows.map((h) => `${h.year}年：${h.event}`)
+      }
+    } : {})
   };
 
   // chip 行（对齐 school-pencil-chip-row 结构；chip-* 类为学校详情既有类，语义映射）
@@ -185,6 +196,30 @@ export default async function UniversityDetailPage({ params }) {
                 <p>资料整理中。基本办学信息（层次/性质/隶属/所在地）已收录，详细介绍与学科数据陆续补齐。</p>
               </section>
             )}
+
+          {historyRows.length > 0 && (
+            <section className="school-pencil-section school-pencil-history" aria-label="校史沿革">
+              <h2>校史沿革</h2>
+              <ol className="school-pencil-history-list">
+                {historyRows.map((h, i) => (
+                  <li key={`${h.year}-${i}`} className="school-pencil-history-item">
+                    <span className="school-pencil-history-year">{h.year}</span>
+                    <div className="school-pencil-history-body">
+                      <strong>{h.event}</strong>
+                      {h.note && <p>{h.note}</p>}
+                      {h.source && (
+                        <p className="school-pencil-kicker">
+                          来源：{h.sourceUrl
+                            ? <a href={h.sourceUrl} target="_blank" rel="noopener noreferrer">{h.source}</a>
+                            : h.source}
+                        </p>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )}
 
           {disciplines.length > 0 && (
             <section className="school-pencil-section" aria-label="学科实力">

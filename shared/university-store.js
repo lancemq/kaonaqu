@@ -51,6 +51,7 @@ function normalizeUniversity(row) {
     content: Array.isArray(row.content) ? row.content : [],
     scoreLines: Array.isArray(row.score_lines) ? row.score_lines : [],
     outcomeStats: Array.isArray(row.outcome_stats) ? row.outcome_stats : [],
+    history: Array.isArray(row.history) ? row.history : [],
     profileDepth: row.profile_depth,
     infoVerified: row.info_verified
     // audit_notes 有意不映射——对外出口永不出该字段
@@ -62,7 +63,7 @@ const PUBLIC_UNIVERSITY_COLUMNS_SQL = [
   'id', 'slug', 'moe_code', 'name', 'aliases', 'province', 'city',
   'is_undergrad', 'nature', 'affiliation', 'tags', 'disciplines',
   'founding_year', 'address', 'website', 'content', 'score_lines',
-  'outcome_stats', 'profile_depth', 'info_verified'
+  'outcome_stats', 'history', 'profile_depth', 'info_verified'
 ].join(', ');
 
 // 列表查询实例内存缓存（2952 行瘦列，映射成本可观；TTL 1800s 与 schools 同纪律）
@@ -121,6 +122,7 @@ function buildUniversityRecord(input) {
     content: Array.isArray(input.content) ? input.content : [],
     score_lines: Array.isArray(input.scoreLines) ? input.scoreLines : [],
     outcome_stats: Array.isArray(input.outcomeStats) ? input.outcomeStats : [],
+    history: Array.isArray(input.history) ? input.history : [],
     profile_depth: input.profileDepth || 'basic',
     info_verified: Boolean(input.infoVerified),
     audit_notes: input.auditNotes || ''
@@ -130,7 +132,7 @@ function buildUniversityRecord(input) {
 const UNIVERSITY_WRITE_COLUMNS = [
   'slug', 'moe_code', 'name', 'aliases', 'province', 'city', 'is_undergrad',
   'nature', 'affiliation', 'tags', 'disciplines', 'founding_year', 'address',
-  'website', 'content', 'score_lines', 'outcome_stats', 'profile_depth',
+  'website', 'content', 'score_lines', 'outcome_stats', 'history', 'profile_depth',
   'info_verified', 'audit_notes'
 ];
 
@@ -143,7 +145,7 @@ function universityRowToParams(row) {
     JSON.stringify(row.tags), JSON.stringify(row.disciplines),
     row.founding_year, row.address, row.website,
     JSON.stringify(row.content), JSON.stringify(row.score_lines),
-    JSON.stringify(row.outcome_stats), row.profile_depth,
+    JSON.stringify(row.outcome_stats), JSON.stringify(row.history), row.profile_depth,
     row.info_verified, row.audit_notes
   ];
 }

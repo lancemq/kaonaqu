@@ -1594,6 +1594,89 @@ body[data-page="schools"] .school-pencil-kicker p {
     letter-spacing: 3px;
 }
 
+/* 高校校史沿革时间线（仅 history 有数据时渲染） */
+body[data-page="schools"] .school-pencil-history-list {
+    display: grid;
+    gap: 0;
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+body[data-page="schools"] .school-pencil-history-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    gap: 16px;
+    padding: 0 0 20px;
+}
+
+body[data-page="schools"] .school-pencil-history-item:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: 77px;
+    top: 24px;
+    bottom: 0;
+    width: 1px;
+    background: var(--channel-line);
+}
+
+body[data-page="schools"] .school-pencil-history-year {
+    color: var(--channel-blue);
+    font-family: var(--channel-font-heading);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+body[data-page="schools"] .school-pencil-history-body {
+    display: grid;
+    gap: 4px;
+    padding-left: 16px;
+    min-width: 0;
+}
+
+body[data-page="schools"] .school-pencil-history-body strong {
+    color: var(--channel-ink);
+    font-size: 15px;
+    line-height: 1.6;
+    font-weight: 600;
+}
+
+body[data-page="schools"] .school-pencil-history-body p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--channel-muted);
+}
+
+body[data-page="schools"] .school-pencil-history-body .school-pencil-kicker {
+    font-size: 11px;
+}
+
+body[data-page="schools"] .school-pencil-history-body a {
+    color: var(--channel-blue);
+    text-decoration: none;
+}
+
+body[data-page="schools"] .school-pencil-history-body a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 720px) {
+    body[data-page="schools"] .school-pencil-history-item {
+        grid-template-columns: 60px 1fr;
+        gap: 10px;
+    }
+
+    body[data-page="schools"] .school-pencil-history-item:not(:last-child)::before {
+        left: 65px;
+    }
+
+    body[data-page="schools"] .school-pencil-history-body {
+        padding-left: 8px;
+    }
+}
+
 body[data-page="schools"] .school-pencil-card dl {
     display: grid;
     gap: 12px;
