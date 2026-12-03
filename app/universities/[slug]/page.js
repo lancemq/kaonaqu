@@ -1,6 +1,9 @@
-// 高校详情页：/universities/[slug]（全局路由，无 region 前缀）。
+// 高校详情页：/universities/[slug]（全局规范地址）+ /{region}/universities/[slug]（地区副本）。
 // **样式完全复用学校频道详情皮肤**：页面结构/类名对齐 app/[region]/schools/[id]/page.js
 // （school-pencil-* 骨架），data-page 输出 "schools"，由 schools-detail.css 原样接管。
+// 地区副本由 app/[region]/universities/[slug]/page.js re-export 本页：换城市时 RegionSelector
+// 会把详情页路径带上城市前缀，故此处据 params.region 派生 basePath 让面包屑/推荐链接留在
+// 当前前缀下（导航里的新闻/中学继续跟随所选地区）；canonical 始终指向全局规范地址。
 // ISR 1 天；区块：面包屑 / chip 行+指标 header / content blocks（BlockRenderer）/
 // 学科评估 / 分省录取表 / 侧栏（基本信息卡 + 同省推荐）。
 import Link from 'next/link';
@@ -21,18 +24,20 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://kaonaqu.cn';
 
 const RATING_ORDER = ['A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-'];
 
+// 地区副本（params.region）只影响站内链接前缀；canonical/OG 始终指向全局规范地址。
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const decoded = decodeURIComponent(slug);
   const u = await getUniversityBySlug(decoded);
   if (!u) return { title: '高校详情 | 考哪去' };
   const tagText = (u.tags || []).join('/');
+  const canonical = `/universities/${encodeURIComponent(u.slug)}`;
   return {
     title: `${u.name}${tagText ? `（${tagText}）` : ''} - 概况/学科/录取 | 考哪去高校库`,
     description: `${u.name}，位于${u.province}${u.city ? u.city : ''}的${u.nature || ''}${u.isUndergrad ? '本科' : '专科'}院校${tagText ? `，${tagText}` : ''}。查看学校概览、学科实力与分省录取数据。`,
     keywords: [u.name, ...(u.aliases || []), u.province, '大学', '录取分数', '学科评估'],
-    alternates: { canonical: `/universities/${encodeURIComponent(u.slug)}` },
-    openGraph: { type: 'article', title: `${u.name} | 考哪去高校库`, url: `${SITE_URL}/universities/${encodeURIComponent(u.slug)}` }
+    alternates: { canonical },
+    openGraph: { type: 'article', title: `${u.name} | 考哪去高校库`, url: `${SITE_URL}${canonical}` }
   };
 }
 
@@ -76,7 +81,10 @@ function formatOutcomeRows(stats) {
 }
 
 export default async function UniversityDetailPage({ params }) {
-  const { slug } = await params;
+  const routeParams = await params;
+  const { slug } = routeParams;
+  const regionSlug = typeof routeParams.region === 'string' ? routeParams.region : null;
+  const basePath = regionSlug ? `/${regionSlug}/universities` : '/universities';
   const decoded = decodeURIComponent(slug);
   const u = await getUniversityBySlug(decoded);
   if (!u) notFound();
@@ -161,9 +169,9 @@ export default async function UniversityDetailPage({ params }) {
       <nav className="school-pencil-breadcrumb" aria-label="面包屑">
         <Link href="/">首页</Link>
         <i aria-hidden="true">/</i>
-        <Link href="/universities">高校库</Link>
+        <Link href={basePath}>高校库</Link>
         <i aria-hidden="true">/</i>
-        <Link href={`/universities?province=${encodeURIComponent(u.province)}`}>{u.province}</Link>
+        <Link href={`${basePath}?province=${encodeURIComponent(u.province)}`}>{u.province}</Link>
         <i aria-hidden="true">/</i>
         <span className="is-current">{u.name}</span>
       </nav>
@@ -326,7 +334,7 @@ export default async function UniversityDetailPage({ params }) {
                 {related.map((x) => (
                   <div key={x.slug} className="school-pencil-row">
                     <span>{(x.tags || []).join('/') || (x.isUndergrad ? '本科' : '专科')}</span>
-                    <b><Link href={`/universities/${encodeURIComponent(x.slug)}`}>{x.name}</Link></b>
+                    <b><Link href={`${basePath}/${encodeURIComponent(x.slug)}`}>{x.name}</Link></b>
                   </div>
                 ))}
               </div>
