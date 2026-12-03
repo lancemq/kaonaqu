@@ -1677,6 +1677,215 @@ body[data-page="schools"] .school-pencil-history-body a:hover {
     }
 }
 
+/* 高校录取数据卡片（is-university 仅高校详情页，解除侧栏 320px 宽度限制） */
+body[data-page="schools"] .school-pencil-score.is-university {
+    width: 100%;
+}
+
+body[data-page="schools"] .school-pencil-score-empty {
+    margin: 4px 0 0;
+    padding: 18px 20px;
+    border: 1px dashed var(--channel-line);
+    background: var(--channel-surface);
+    color: var(--channel-muted);
+    font-size: 14px;
+    line-height: 24px;
+}
+
+body[data-page="schools"] .school-pencil-uascore-groups {
+    display: grid;
+    gap: 18px;
+    margin-top: 4px;
+}
+
+body[data-page="schools"] .school-pencil-uascore-group {
+    display: grid;
+    gap: 10px;
+    padding: 18px 20px;
+    border: 1px solid var(--channel-line);
+    background: var(--channel-paper);
+}
+
+body[data-page="schools"] .school-pencil-uascore-province {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    color: var(--channel-ink);
+    font-family: var(--channel-font-heading);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+body[data-page="schools"] .school-pencil-uascore-pin {
+    color: var(--channel-blue);
+    font-size: 14px;
+}
+
+body[data-page="schools"] .school-pencil-uascore-province em {
+    margin-left: auto;
+    color: var(--channel-muted);
+    font-family: var(--channel-font-caption);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 500;
+}
+
+body[data-page="schools"] .school-pencil-uascore-list {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+body[data-page="schools"] .school-pencil-uascore-item {
+    display: grid;
+    grid-template-columns: 76px 1fr;
+    gap: 16px;
+    padding: 14px 0;
+    border-top: 1px solid var(--channel-line);
+}
+
+body[data-page="schools"] .school-pencil-uascore-year {
+    display: flex;
+    align-items: baseline;
+    gap: 2px;
+    padding-top: 2px;
+}
+
+body[data-page="schools"] .school-pencil-uascore-year strong {
+    color: var(--channel-ink);
+    font-family: var(--channel-font-data);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+body[data-page="schools"] .school-pencil-uascore-year span {
+    color: var(--channel-muted);
+    font-size: 11px;
+}
+
+body[data-page="schools"] .school-pencil-uascore-detail {
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+}
+
+body[data-page="schools"] .school-pencil-uascore-line {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+}
+
+body[data-page="schools"] .school-pencil-uascore-value {
+    display: flex;
+    align-items: baseline;
+    gap: 3px;
+}
+
+body[data-page="schools"] .school-pencil-uascore-value strong {
+    color: var(--channel-blue);
+    font-family: var(--channel-font-data);
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+body[data-page="schools"] .school-pencil-uascore-value small {
+    color: var(--channel-muted);
+    font-size: 12px;
+}
+
+body[data-page="schools"] .school-pencil-uascore-ge {
+    align-self: center;
+    margin-right: 1px;
+    color: var(--channel-muted);
+    font-family: var(--channel-font-data);
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 600;
+}
+
+body[data-page="schools"] .school-pencil-uascore-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+body[data-page="schools"] .school-pencil-uascore-tags span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--channel-surface);
+    color: var(--channel-muted);
+    font-family: var(--channel-font-caption);
+    font-size: 12px;
+    line-height: 20px;
+}
+
+body[data-page="schools"] .school-pencil-uascore-tags span.is-rank {
+    color: var(--channel-ink);
+}
+
+body[data-page="schools"] .school-pencil-uascore-note {
+    font-size: 12px;
+}
+
+body[data-page="schools"] .school-pencil-uascore-note summary {
+    width: fit-content;
+    cursor: pointer;
+    color: var(--channel-muted);
+    list-style: none;
+}
+
+body[data-page="schools"] .school-pencil-uascore-note summary::-webkit-details-marker {
+    display: none;
+}
+
+body[data-page="schools"] .school-pencil-uascore-note summary::before {
+    content: "+ ";
+    color: var(--channel-blue);
+    font-weight: 700;
+}
+
+body[data-page="schools"] .school-pencil-uascore-note[open] summary::before {
+    content: "\2212 ";
+}
+
+body[data-page="schools"] .school-pencil-uascore-note p {
+    margin: 6px 0 0;
+    padding: 10px 12px;
+    border-left: 2px solid var(--channel-blue);
+    background: var(--channel-surface);
+    color: var(--channel-muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+@media (max-width: 720px) {
+    body[data-page="schools"] .school-pencil-uascore-group {
+        padding: 14px 16px;
+    }
+
+    body[data-page="schools"] .school-pencil-uascore-item {
+        grid-template-columns: 62px 1fr;
+        gap: 10px;
+    }
+
+    body[data-page="schools"] .school-pencil-uascore-year strong {
+        font-size: 16px;
+    }
+
+    body[data-page="schools"] .school-pencil-uascore-value strong {
+        font-size: 24px;
+    }
+}
+
 body[data-page="schools"] .school-pencil-card dl {
     display: grid;
     gap: 12px;

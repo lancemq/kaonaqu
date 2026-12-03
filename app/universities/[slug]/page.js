@@ -232,32 +232,53 @@ export default async function UniversityDetailPage({ params }) {
             </section>
           )}
 
-          <section className="school-pencil-section school-pencil-score" aria-label="录取数据">
+          <section className="school-pencil-section school-pencil-score is-university" aria-label="录取数据">
             <h2>录取数据</h2>
             {scoreGroups.length === 0 ? (
-              <p>分省录取分数线整理中，优先补齐双一流高校（上海/江苏）数据。</p>
-            ) : scoreGroups.map(([province, rows]) => (
-              <div key={province} className="school-pencil-admission-block">
-                <h3>{province}</h3>
-                <table className="school-pencil-score-table">
-                  <thead>
-                    <tr><th>年份</th><th>科类</th><th>批次</th><th>最低分</th><th>最低位次</th><th>备注</th></tr>
-                  </thead>
-                  <tbody>
-                    {rows.map((r, i) => (
-                      <tr key={i}>
-                        <td>{r.year}</td>
-                        <td>{r.track || '—'}</td>
-                        <td>{r.batch || '—'}</td>
-                        <td>{r.min != null ? r.min : '—'}</td>
-                        <td>{r.minRank != null ? r.minRank : '—'}</td>
-                        <td>{r.note || ''}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+              <p className="school-pencil-score-empty">分省录取分数线整理中，优先补齐双一流高校（上海/江苏）数据。</p>
+            ) : (
+              <div className="school-pencil-uascore-groups">
+                {scoreGroups.map(([province, rows]) => (
+                  <div key={province} className="school-pencil-uascore-group">
+                    <h3 className="school-pencil-uascore-province">
+                      <span className="school-pencil-uascore-pin" aria-hidden="true">◈</span>
+                      {province}
+                      <em>{rows.length} 条</em>
+                    </h3>
+                    <ol className="school-pencil-uascore-list">
+                      {rows.map((r, i) => (
+                        <li key={`${r.year}-${r.batch || ''}-${i}`} className="school-pencil-uascore-item">
+                          <div className="school-pencil-uascore-year">
+                            <strong>{r.year}</strong>
+                            <span>年</span>
+                          </div>
+                          <div className="school-pencil-uascore-detail">
+                            <div className="school-pencil-uascore-line">
+                              <div className="school-pencil-uascore-value">
+                                {r.note && /及以上|以上/.test(r.note) && <em className="school-pencil-uascore-ge">≥</em>}
+                                <strong>{r.min != null ? r.min : '—'}</strong>
+                                {r.min != null && <small>分</small>}
+                              </div>
+                              <div className="school-pencil-uascore-tags">
+                                {r.track && <span>{r.track}</span>}
+                                {r.batch && <span>{r.batch}</span>}
+                                {r.minRank != null && <span className="is-rank">最低位次 {r.minRank}</span>}
+                              </div>
+                            </div>
+                            {r.note && (
+                              <details className="school-pencil-uascore-note">
+                                <summary>录取说明</summary>
+                                <p>{r.note}</p>
+                              </details>
+                            )}
+                          </div>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                ))}
               </div>
-            ))}
+            )}
           </section>
 
           {outcomeRows.length > 0 && (
